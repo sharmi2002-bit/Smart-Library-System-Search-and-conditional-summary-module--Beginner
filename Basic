@@ -1,0 +1,30 @@
+print("*" * 30, " Smart Library System ", "*" * 30)
+no_book = int(input("Enter the number of books: "))
+book_detail = []
+recent_book = []
+
+for i in range(no_book):
+    title = input(f"Enter title of book {i+1}: ").strip()
+    author = input(f"Enter author of book {i+1}: ").strip()
+    yop = int(input(f"Enter year of publication of book {i+1}: "))
+    bd = {"Title": title, "Author": author, "YOP": yop}
+    book_detail.append(bd)
+
+for i in book_detail:
+    if i["YOP"] >= 2015:
+        recent_book.append(i)
+
+sort_book = sorted(recent_book, key=lambda i: i["YOP"], reverse=True)
+
+print("\nRecent Books (Published After 2015)")
+print(" " * 30, "Sorted by Year")
+for i in sort_book:
+    print(f"{i['Title']} ({i['YOP']})")
+
+print("\nTotal Recent Books:", len(recent_book))
+
+print("\nAuthor-wise Recent Books:")
+awise = sorted(recent_book, key=lambda i: i["Author"], reverse=True)
+for i in awise:
+    print(f"{i['Author']}:")
+    print(f"    - {i['Title']} ({i['YOP']})")
